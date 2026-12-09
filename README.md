@@ -176,6 +176,16 @@ The bench's one reference is [lua-tinyyaml](https://github.com/api7/lua-tinyyaml
 It only reads YAML, so only decoding is compared; encoding, readers and writers have no reference and are measured only
 by the unit benches' instruction counts.
 
+What the timed comparison covers: the two parsers do not agree on every construct, so the decode workloads time a
+common subset of the spec dataset. Inside a flow sequence, lua-tinyyaml reads the plain scalars `false` and `null` as
+the strings `"false"` and `"null"`, where this module reads a boolean and a null. The timed document is the dataset
+with those two flow items quoted (both sides then read the same strings); booleans and null in block position stay in
+it and compare equal. The full dataset, flow `false` and `null` included, is what the features and unit benches run,
+so native coverage is unchanged, but the timing ratio against lua-tinyyaml speaks only for the common subset. Both
+sides' results are reduced to one canonical text and compared before a ratio counts; representation differences between
+equal values (tinyyaml's null object, one table for an empty sequence and an empty mapping, float versus integer) are
+normalised there, and nothing else is.
+
 Two agent skills come with the repository (`git clone --recurse-submodules`, or `git submodule update --init` in a
 clone), linked for Claude Code from `.claude/skills/`: [neoc-module-dev](.agents/skills/neoc-module-dev/SKILL.md) and
 [fd-build](.agents/skills/fd-build/SKILL.md).
