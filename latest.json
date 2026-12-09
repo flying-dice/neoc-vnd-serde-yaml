@@ -7,8 +7,8 @@
         "spec (aarch64-apple-darwin)": "success", 
         "spec (x86_64-apple-darwin)": "success"
     }, 
-    "commit": "65f47b52d78d0ed0802cd15af9faac8a487c6bc6", 
-    "run_number": 2, 
+    "commit": "d7bdc60dd0ab6f62d20177e5a5816d37405162db", 
+    "run_number": 3, 
     "platforms": {
         "arm64": {
             "coverage": {
@@ -22,8 +22,8 @@
                 }
             }, 
             "timings": {
-                "decode_large": 28494.7205, 
-                "decode_small": 229.5105
+                "decode_large": 29333.655, 
+                "decode_small": 237.65599999999998
             }
         }, 
         "amd64": {
@@ -38,13 +38,13 @@
                 }
             }, 
             "timings": {
-                "decode_large": 19036.759000000002, 
-                "decode_small": 162.81949999999998
+                "decode_large": 19206.0125, 
+                "decode_small": 167.727
             }
         }
     }, 
-    "run_id": 48214822008, 
+    "run_id": 48215979023, 
     "status": "failure", 
     "runtime": "0.3.0", 
-    "date": "2026-12-09T02:39:25Z"
+    "date": "2026-12-09T02:48:18Z"
 }
