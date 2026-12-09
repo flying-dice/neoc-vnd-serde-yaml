@@ -7,8 +7,8 @@
         "spec (aarch64-apple-darwin)": "success", 
         "spec (x86_64-apple-darwin)": "success"
     }, 
-    "commit": "8be3e47c13bded2dd2e518c553a6fbc5fcd57942", 
-    "run_number": 5, 
+    "commit": "6496a6f35469a4ec41bee0619809716d4ddcc016", 
+    "run_number": 6, 
     "platforms": {
         "arm64": {
             "coverage": {
@@ -22,10 +22,10 @@
                 }
             }, 
             "timings": {
-                "decode_large": 29007.304500000002, 
-                "decode_small": 235.50900000000001
+                "decode_large": 20968.8165, 
+                "decode_small": 169.036
             }, 
-            "fingerprint": "8a01021e03347a96da8150b7e7bdb23a8ea8c7bb7508f8e3156bec4d360d3b6a"
+            "fingerprint": "d3e73f9d2e69671b8f165b8de09b9128f3f6a40f9d428cc4dbbbc717376dd62a"
         }, 
         "amd64": {
             "coverage": {
@@ -39,14 +39,14 @@
                 }
             }, 
             "timings": {
-                "decode_large": 28175.825500000003, 
-                "decode_small": 245.63649999999998
+                "decode_large": 19057.379, 
+                "decode_small": 167.5865
             }, 
-            "fingerprint": "c5cad4bd3c1404f3b2677e20c126de50cbe7be06b377956a2765bde749a49049"
+            "fingerprint": "8a63973127499153eca6a998e85d023d0538a98c808ecf72d24e6a22d10b881a"
         }
     }, 
-    "run_id": 48291635897, 
+    "run_id": 48409495929, 
     "status": "failure", 
-    "runtime": "0.3.2", 
-    "date": "2026-12-09T11:27:57Z"
+    "runtime": "0.3.3", 
+    "date": "2026-12-09T21:28:20Z"
 }
