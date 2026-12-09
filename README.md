@@ -9,12 +9,11 @@
   </picture>
 </a>
 
-The dashboard image is read from this repository's dedicated `metrics` branch. That branch is written by the shared
-NeoC metrics publisher (upstream NeoC PR #127), which is not released yet, so the image is pending and may not load
-until it is integrated; this README carries no metrics of its own. The CI badge above is live. Feature coverage
-measures Rust source lines executed through the Gherkin `.feature` files against the instrumented module, unit
-coverage measures the same lines through the Rust unit tests, and the benchmark times this module's decoding against
-the reference in [`bench/kit.toml`](bench/kit.toml).
+The dashboard image is read from this repository's dedicated `metrics` branch. The shared native-module CI workflow
+updates it after each push or manual run on `main`; a measurement that CI could not collect is shown as unavailable. The
+CI badge above is live. Feature coverage measures Rust source lines executed through the Gherkin `.feature` files
+against the instrumented module, unit coverage measures the same lines through the Rust unit tests, and the benchmark
+times this module's decoding against the reference in [`bench/kit.toml`](bench/kit.toml).
 
 YAML text in and out for [neoc](https://github.com/flying-dice/neoc), as a native module over the
 [`serde_yaml`](https://github.com/dtolnay/serde-yaml) crate. It is the `vnd:serde_yaml` module of earlier neoc releases,
@@ -121,7 +120,7 @@ Nothing is unpacked unless both downloads succeed and `shasum` prints `OK`. Alia
 it by its library name, in the project's `neoc.json` (`{ "allow": ["serde_yaml"] }`) or on the command line:
 `neoc run --allow serde_yaml main.luau`. To read from or write to a `std:io` stream the script also needs `@neoc/io`
 (`--allow serde_yaml,@neoc/io`). Don't commit `native/`. Native modules aren't supported on Windows.
-[NeoC's native-modules guide for v0.3.0](https://github.com/flying-dice/neoc/blob/v0.3.0/_docs/native-modules/neoc.md)
+[NeoC's native-modules guide for v0.3.1](https://github.com/flying-dice/neoc/blob/v0.3.1/_docs/native-modules/neoc.md)
 has the rest.
 
 The archive's declarations, now at `native/types/serde_yaml.d.luau`, declare `require("serde_yaml")` only, so luau-lsp
@@ -144,7 +143,7 @@ awk '{ print } $0 == "declare require: ((path: \"serde_yaml\") -> serde_yaml)" {
 
 ## Release
 
-A release is NeoC's reusable [`native-module-release.yml@v0.3.0`](.github/workflows/release.yml): for Linux x86-64 and
+A release is NeoC's reusable [`native-module-release.yml@v0.3.1`](.github/workflows/release.yml): for Linux x86-64 and
 arm64 and macOS arm64 and x86-64 it builds the library, checks it with that release's neoc, packages
 `neoc-serde_yaml-<version>-<target>.tar.gz` (the library, `types/serde_yaml.d.luau`, `manifest.json`) and its `.sha256`,
 specs each unpacked archive, and on a tag `v<version>` (Cargo.toml's) attaches them to the GitHub release. Running
@@ -157,7 +156,7 @@ Every check runs in the neoc module kit, the image of the NeoC version this modu
 root. It builds what it tests and writes reports to `bench/out/`:
 
 ```sh
-kit() { docker run --rm -v "$PWD:/work" -v neoc-vnd-serde-yaml-kit-cache:/cache ghcr.io/flying-dice/neoc-module-kit:0.3.0 "$@"; }
+kit() { docker run --rm -v "$PWD:/work" -v neoc-vnd-serde-yaml-kit-cache:/cache ghcr.io/flying-dice/neoc-module-kit:0.3.1 "$@"; }
 kit doctor --strict             # the pins and the DRY rules, as CI checks them; builds nothing
 kit spec                        # bench against lua-tinyyaml, then every feature against the built library
 kit spec --coverage --no-bench  # feature coverage: 100% of src/ lines is the gate, through the features alone
@@ -192,9 +191,9 @@ clone), linked for Claude Code from `.claude/skills/`: [neoc-module-dev](.agents
 
 ## NeoC version
 
-This module builds against NeoC v0.3.0, pinned in four places that the kit refuses to see differ: `neoc-module` and
-`neoc-module-spec` in `Cargo.toml` (`tag = "v0.3.0"`, locked in `Cargo.lock`), `ci.yml` (`native-module-ci.yml@v0.3.0`
-with `neoc: 0.3.0`), `release.yml` (`native-module-release.yml@v0.3.0` with `neoc: 0.3.0`) and the kit image (`:0.3.0`).
+This module builds against NeoC v0.3.1, pinned in four places that the kit refuses to see differ: `neoc-module` and
+`neoc-module-spec` in `Cargo.toml` (`tag = "v0.3.1"`, locked in `Cargo.lock`), `ci.yml` (`native-module-ci.yml@v0.3.1`
+with `neoc: 0.3.1`), `release.yml` (`native-module-release.yml@v0.3.1` with `neoc: 0.3.1`) and the kit image (`:0.3.1`).
 To move to a newer NeoC, change all of them together and run `cargo update -p neoc-module -p neoc-module-spec`.
 
 ## Recovered from history
